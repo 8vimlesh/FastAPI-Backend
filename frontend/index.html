@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexWorkstations | Enterprise Laptop Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>Apex<strong>Workstations</strong></span>
+      </div>
+
+      <div class="nav-actions">
+        <button id="orders-nav-btn" class="btn-ghost" type="button">My Orders</button>
+        <button id="cart-toggle-btn" class="btn-outline" type="button">
+          Cart <span id="cart-badge" class="badge">0</span>
+        </button>
+        <div id="user-status">
+          <button id="open-auth-btn" class="btn-primary" type="button">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">ENTERPRISE HARDWARE FLEET</span>
+      <h1>High-Performance Laptops Built for Engineering Teams</h1>
+      <p>Configure verified workstations with instant inventory reservation, transparent pricing, and priority deployment.</p>
+      <a href="#catalog-section" class="btn-primary btn-lg">Browse Catalog</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Live Filter Toolbar (Maps directly to FastAPI query params) -->
+    <section id="catalog-section" class="filter-bar">
+      <input type="text" id="filter-brand" placeholder="Search brand (e.g. Lenovo, Apple, Dell)..." />
+      <select id="filter-ram">
+        <option value="">Any RAM</option>
+        <option value="16">16 GB+ RAM</option>
+        <option value="32">32 GB+ RAM</option>
+        <option value="64">64 GB+ RAM</option>
+      </select>
+      <input type="number" id="filter-max-price" placeholder="Max Price ($)" min="199" />
+      <label class="checkbox-label">
+        <input type="checkbox" id="filter-in-stock" />
+        In Stock Only
+      </label>
+      <button id="apply-filters-btn" class="btn-primary" type="button">Filter</button>
+      <button id="reset-filters-btn" class="btn-ghost" type="button">Reset</button>
+    </section>
+
+    <!-- Laptop Product Grid -->
+    <section>
+      <div id="laptop-grid" class="grid"></div>
+    </section>
+
+    <!-- Customer Order History Panel -->
+    <section id="orders-section" class="card hidden">
+      <div class="section-header">
+        <h2>My Order History</h2>
+        <button id="close-orders-btn" class="btn-ghost" type="button">Hide</button>
+      </div>
+      <div id="orders-list"></div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="backdrop hidden"></div>
+  <aside id="cart-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart-btn" class="btn-ghost" type="button">✕</button>
+    </div>
+    <div id="cart-items-container" class="drawer-body">
+      <p class="muted">Your cart is empty.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <input type="text" id="shipping-address" placeholder="Shipping address (min 10 characters)" />
+      <button id="place-order-btn" class="btn-primary btn-block" type="button">Complete Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Auth Modal (Login & Register Tabs) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="auth-tabs">
+          <button id="tab-login" class="tab-btn active" type="button">Sign In</button>
+          <button id="tab-register" class="tab-btn" type="button">Create Account</button>
+        </div>
+        <button id="close-auth-btn" class="btn-ghost" type="button">✕</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="stacked-form">
+        <input type="email" id="login-email" placeholder="Work Email" required />
+        <input type="password" id="login-password" placeholder="Password" required />
+        <button type="submit" class="btn-primary btn-block">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="stacked-form hidden">
+        <input type="text" id="reg-name" placeholder="Full Name" required minlength="2" />
+        <input type="email" id="reg-email" placeholder="Work Email" required />
+        <input type="password" id="reg-password" placeholder="Password (min 8 chars)" required minlength="8" />
+        <button type="submit" class="btn-primary btn-block">Create Customer Account</button>
+      </form>
+
+      <p id="auth-message" class="auth-feedback"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
